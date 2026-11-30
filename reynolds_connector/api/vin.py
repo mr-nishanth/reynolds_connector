@@ -28,3 +28,13 @@ def validate_vin(vin: str) -> str:
             "VIN must be 17 characters of letters (except I, O, Q) and digits"
         )
     return normalised
+
+
+def mask_vin(vin: str) -> str:
+    """Return a log-safe form of the VIN: 11 asterisks plus the last 6 characters.
+
+    The VIN is validated and normalised with ``validate_vin`` first, so an
+    invalid VIN raises the same ``ValueError``. Safe for use in log messages.
+    """
+    v = validate_vin(vin)
+    return "*" * 11 + v[-6:]
